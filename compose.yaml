@@ -1,0 +1,15 @@
+services:
+  rusty-bot:
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      HTTP_PORT: '8430'
+    ports:
+      - '${HTTP_PORT:-8430}:8430'
+    volumes:
+      - data:/data
+
+volumes:
+  data:
