@@ -1,69 +1,45 @@
 {
   "name": "rusty-bot",
-  "version": "5.0.23",
+  "version": "6.0.0",
   "description": "A discord bot for idiots",
-  "main": "dist/index.js",
+  "private": true,
   "type": "module",
   "scripts": {
-    "start": "npm run build && node dist/index.js",
-    "start:prod": "node dist/index.js",
+    "start": "node --env-file-if-exists=.env src/main.ts",
+    "dev": "node --watch --env-file-if-exists=.env src/main.ts",
     "lint": "eslint .",
-    "build": "npm run copy-files && npm run generate && tsc",
-    "copy-files": "copyfiles \"package.json\" \"dist/assets\" --flat",
-    "generate": "npm run generate-activity-messages-json && npm run generate-voice-channel-names-json",
-    "generate-activity-messages-json": "node ./scripts/generate-activity-messages-json.js",
-    "generate-voice-channel-names-json": "node ./scripts/generate-voice-channel-names-json.js",
-    "validate": "npm run validate-activity-messages && npm run validate-voice-channel-names",
-    "validate-activity-messages": "node ./scripts/validate-activity-messages.js",
-    "validate-voice-channel-names": "node ./scripts/validate-voice-channel-names.js"
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm test"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Mr1upMachine/rusty-bot.git"
+    "url": "git+https://github.com/mr1upmachine/rusty-bot.git"
   },
-  "keywords": [
-    "discord",
-    "rusty"
-  ],
+  "homepage": "https://github.com/mr1upmachine/rusty-bot#readme",
+  "bugs": "https://github.com/mr1upmachine/rusty-bot/issues",
   "contributors": [
     "Sean Hale <sean@mr1upmachine.com> (http://mr1upmachine.com/)",
     "Ty Simpson"
   ],
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/Mr1upMachine/rusty-bot/issues"
-  },
-  "homepage": "https://github.com/Mr1upMachine/rusty-bot#readme",
   "engines": {
-    "node": "^20",
-    "npm": "^10"
+    "node": ">=24"
   },
   "dependencies": {
-    "@discordjs/rest": "2.2.0",
-    "cron": "3.1.6",
-    "cron-parser": "4.9.0",
-    "discord-api-types": "0.37.71",
-    "discord.js": "14.14.1",
-    "dotenv": "16.4.5",
-    "firebase-admin": "12.0.0",
-    "mersenne-twister": "1.1.0"
+    "croner": "^11.2.1",
+    "discord.js": "^14.29.0"
   },
   "devDependencies": {
-    "@types/cron": "2.4.0",
-    "@types/mersenne-twister": "1.1.7",
-    "@types/node": "20.11.25",
-    "@types/node-fetch": "2.6.11",
-    "@types/ws": "8.5.10",
-    "@typescript-eslint/eslint-plugin": "7.1.0",
-    "@typescript-eslint/parser": "7.1.0",
-    "copyfiles": "2.4.1",
-    "eslint": "8.57.0",
-    "eslint-config-prettier": "9.1.0",
-    "eslint-plugin-import": "2.29.1",
-    "eslint-plugin-jsdoc": "48.2.0",
-    "eslint-plugin-prefer-arrow": "1.2.3",
-    "eslint-plugin-prettier": "5.1.3",
-    "prettier": "3.2.5",
-    "typescript": "5.3.3"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
   }
 }
